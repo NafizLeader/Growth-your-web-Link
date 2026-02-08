@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Visitors - Earn Nafu Coin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.1.3/firebase-database-compat.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="flex justify-center my-2">
+    <script>atOptions = {'key' : 'fa526e75be006ffdab85c47dd9e5ddfc', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {}};</script>
+    <script src="https://www.highperformanceformat.com/fa526e75be006ffdab85c47dd9e5ddfc/invoke.js"></script>
+</div>
+
+<div id="auth-section" class="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-xl">
+    <h2 class="text-2xl font-bold text-center mb-6">Growth Visitors</h2>
+    <div id="login-form">
+        <input type="email" id="email" placeholder="Email" class="w-full p-2 mb-4 border rounded">
+        <input type="password" id="password" placeholder="Password" class="w-full p-2 mb-4 border rounded">
+        <button onclick="login()" class="w-full bg-blue-600 text-white py-2 rounded">Login</button>
+        <p class="mt-4 text-center text-sm">New here? <a href="#" onclick="toggleAuth()" class="text-blue-500">Sign Up</a></p>
+    </div>
+    <div id="signup-form" class="hidden">
+        <input type="text" id="user-name" placeholder="Full Name" class="w-full p-2 mb-4 border rounded">
+        <input type="email" id="reg-email" placeholder="Email" class="w-full p-2 mb-4 border rounded">
+        <input type="password" id="reg-password" placeholder="Password" class="w-full p-2 mb-4 border rounded">
+        <button onclick="register()" class="w-full bg-green-600 text-white py-2 rounded">Create Account</button>
+        <p class="mt-4 text-center text-sm">Already have account? <a href="#" onclick="toggleAuth()" class="text-blue-500">Login</a></p>
+    </div>
+</div>
+
+<div id="main-content" class="hidden max-w-lg mx-auto pb-20">
+    <div class="flex justify-between items-center p-4 bg-white shadow-sm mb-4">
+        <a href="https://t.me/safe5x" target="_blank" class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs">
+            <i class="fab fa-telegram"></i> গিফট কোড পেতে জয়েন করুন
+        </a>
+        <button onclick="showRedeem()" class="bg-orange-500 text-white px-4 py-1 rounded-full text-xs font-bold uppercase">Redeem</button>
+    </div>
+
+    <div class="gradient-bg p-6 mx-4 rounded-2xl text-white shadow-lg relative">
+        <div class="flex items-center space-x-4">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="w-16 h-16 rounded-full border-2 border-white">
+            <div>
+                <h3 id="display-name" class="font-bold text-lg">Loading...</h3>
+                <p class="text-xs opacity-80">ID: <span id="user-id">0</span></p>
+            </div>
+        </div>
+        <div class="mt-6 flex justify-between">
+            <div>
+                <p class="text-xs">Your Balance</p>
+                <p class="text-2xl font-bold"><span id="balance">0</span> <span class="text-sm font-normal">Nafu Coin</span></p>
+            </div>
+            <div class="text-right">
+                <p class="text-xs">Active Links</p>
+                <p id="active-links" class="text-xl font-bold text-yellow-300">0</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8 px-4">
+        <h2 class="text-xl font-black text-gray-800 border-l-4 border-blue-600 pl-2 uppercase">Free Earning Nafu Coin</h2>
+        <div class="bg-white mt-4 p-6 rounded-xl shadow-sm text-center">
+            <p class="text-gray-500 mb-4 text-sm">প্রতিটি ওয়েবসাইট ২০ সেকেন্ড ভিজিট করলে পাবেন ১০ কয়েন</p>
+            <button id="visit-btn" onclick="startVisiting()" class="bg-blue-600 text-white px-10 py-3 rounded-full font-bold">Visit Now</button>
+            <div id="timer-box" class="hidden mt-2">
+                <p class="text-red-500 font-bold">অপেক্ষা করুন <span id="timer">20</span> সেকেন্ড...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-10 px-4">
+        <h2 class="text-xl font-black text-gray-800 border-l-4 border-green-600 pl-2 uppercase">Add Your Website</h2>
+        <div class="bg-white mt-4 p-6 rounded-xl shadow-sm">
+            <input type="url" id="site-url" placeholder="https://example.com" class="w-full p-2 mb-4 border rounded">
+            <select id="site-bid" class="w-full p-2 mb-4 border rounded">
+                <option value="10">10 Nafu Coin per visit</option>
+                <option value="20">20 Nafu Coin per visit</option>
+                <option value="30">30 Nafu Coin per visit</option>
+            </select>
+            <button onclick="addWebsite()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold">SUBMIT</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyARxwVwKKJ3dbKSvWdqvDpWpvVokMCihjY",
+  authDomain: "easyearningbot-1aa62.firebaseapp.com",
+  databaseURL: "https://easyearningbot-1aa62-default-rtdb.firebaseio.com",
+  projectId: "easyearningbot-1aa62",
+  storageBucket: "easyearningbot-1aa62.firebasestorage.app",
+  messagingSenderId: "241371613065",
+  appId: "1:241371613065:web:9cd21f43d9ae43ea420358",
+  measurementId: "G-NLVRQ76LBL"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+let currentUser = null;
+
+function toggleAuth() {
+    document.getElementById('login-form').classList.toggle('hidden');
+    document.getElementById('signup-form').classList.toggle('hidden');
+}
+
+async function register() {
+    const name = document.getElementById('user-name').value;
+    const email = document.getElementById('reg-email').value;
+    const pass = document.getElementById('reg-password').value;
+    if(!name || !email || !pass) return alert("Fill all fields");
+    try {
+        const res = await auth.createUserWithEmailAndPassword(email, pass);
+        const snapshot = await db.ref('stats/totalUsers').transaction(curr => (curr || 0) + 1);
+        const userId = snapshot.snapshot.val();
+        await db.ref('users/' + res.user.uid).set({ name, email, balance: 100, id: userId, activeLinks: 0 });
+    } catch (e) { alert(e.message); }
+}
+
+async function login() {
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('password').value;
+    try { await auth.signInWithEmailAndPassword(email, pass); } catch (e) { alert(e.message); }
+}
+
+auth.onAuthStateChanged(user => {
+    if (user) {
+        currentUser = user;
+        document.getElementById('auth-section').classList.add('hidden');
+        document.getElementById('main-content').classList.remove('hidden');
+        loadUserData();
+    }
+});
+
+function loadUserData() {
+    db.ref('users/' + currentUser.uid).on('value', snap => {
+        const data = snap.val();
+        if(!data) return;
+        document.getElementById('display-name').innerText = data.name;
+        document.getElementById('balance').innerText = data.balance;
+        document.getElementById('user-id').innerText = data.id;
+        document.getElementById('active-links').innerText = data.activeLinks || 0;
+    });
+}
+
+// FIXED VISIT LOGIC
+async function startVisiting() {
+    const sitesSnap = await db.ref('sites').orderByChild('bid').limitToLast(10).once('value');
+    const sites = sitesSnap.val();
+    if (!sites) return alert("কোন ওয়েবসাইট নেই!");
+    
+    const keys = Object.keys(sites);
+    const siteKey = keys[keys.length - 1];
+    const site = sites[siteKey];
+
+    if(site.owner === currentUser.uid) return alert("নিজের সাইট ভিজিট করা যাবে না!");
+
+    // Solution for 404: Ensure Absolute URL
+    let finalUrl = site.url;
+    if (!finalUrl.startsWith('http')) finalUrl = 'https://' + finalUrl;
+    window.open(finalUrl, '_blank');
+    
+    document.getElementById('visit-btn').classList.add('hidden');
+    document.getElementById('timer-box').classList.remove('hidden');
+    
+    let timeLeft = 20;
+    const interval = setInterval(async () => {
+        timeLeft--;
+        document.getElementById('timer').innerText = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            
+            // Reward User
+            await db.ref('users/' + currentUser.uid + '/balance').transaction(b => b + 10);
+            
+            // Fixed Balance Logic for Owner
+            await db.ref('users/' + site.owner).transaction(ownerData => {
+                if (ownerData) {
+                    ownerData.balance -= site.bid;
+                    if (ownerData.balance < site.bid) {
+                        db.ref('sites/' + siteKey).remove();
+                        ownerData.activeLinks = (ownerData.activeLinks || 1) - 1;
+                    }
+                }
+                return ownerData;
+            });
+            
+            alert("Success! ১০টি Nafu Coin পেয়েছেন।");
+            document.getElementById('visit-btn').classList.remove('hidden');
+            document.getElementById('timer-box').classList.add('hidden');
+        }
+    }, 1000);
+}
+
+async function addWebsite() {
+    const url = document.getElementById('site-url').value;
+    const bid = parseInt(document.getElementById('site-bid').value);
+    if(!url) return alert("লিংক দিন");
+
+    const userSnap = await db.ref('users/' + currentUser.uid).once('value');
+    if (userSnap.val().balance < bid) return alert("ব্যালেন্স নেই!");
+
+    await db.ref('sites').push({ url, bid, owner: currentUser.uid });
+    await db.ref('users/' + currentUser.uid + '/activeLinks').transaction(l => (l || 0) + 1);
+    alert("Site added successfully!");
+}
+
+async function showRedeem() {
+    const code = prompt("Enter Gift Code:");
+    if (!code) return;
+    const snap = await db.ref('gift_codes/' + code).once('value');
+    const gift = snap.val();
+    if (gift && gift.expiry > Date.now()) {
+        await db.ref('users/' + currentUser.uid + '/balance').transaction(b => b + gift.amount);
+        alert("Redeemed successfully!");
+    } else alert("Invalid or Expired code!");
+}
+</script>
+</body>
+</html>
